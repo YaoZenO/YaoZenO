@@ -1,42 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
   <title id="t">Yaoyu Han</title>
-  <desc id="d">A masthead: the name in a large serif on the left, a short note in a narrow column on the right, and hairlines above and below.</desc>
+  <desc id="d">Kinetic orbital glass banner for Yaoyu Han — Shanghai, 040925.xyz.</desc>
+  <defs>
+    <clipPath id="frame">
+      <rect width="1200" height="440" rx="16"/>
+    </clipPath>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090B10"/>
+      <stop offset="50%" stop-color="#11131C"/>
+      <stop offset="100%" stop-color="#0A0B0F"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E88356" stop-opacity="0.56"/>
+      <stop offset="58%" stop-color="#A84228" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#A84228" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6B7FF2" stop-opacity="0.42"/>
+      <stop offset="58%" stop-color="#33418A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#33418A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#E89A6C" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="84" y="88" width="540" height="264" rx="20"/>
+    </clipPath>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes breathe1 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50%      { transform: translate(22px, -16px) scale(1.08); }
+      }
+      @keyframes breathe2 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50%      { transform: translate(-24px, 18px) scale(1.06); }
+      }
+      @keyframes sheenSweep {
+        0%        { transform: translateX(-320px) skewX(-22deg); }
+        38%, 100% { transform: translateX(840px) skewX(-22deg); }
+      }
+      .b1 { animation: breathe1 9s ease-in-out infinite; transform-origin: 880px 210px; }
+      .b2 { animation: breathe2 11s ease-in-out infinite; transform-origin: 340px 270px; }
+      .sh { animation: sheenSweep 6.5s ease-in-out infinite; }
+    </style>
+  </defs>
 
-  <style>
-    @keyframes blink { 0%,49.99% { opacity: 1; } 50%,100% { opacity: 0; } }
-    @keyframes sign { from { stroke-dasharray: 2400; stroke-dashoffset: 2400; fill-opacity: 0; } 70% { fill-opacity: 0; } to { stroke-dasharray: 2400; stroke-dashoffset: 0; fill-opacity: 1; } }
-    @keyframes type { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
-    @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    .cursor { animation: blink 1s step-end infinite; }
-    .sign { animation: sign 2.2s ease-in-out backwards; }
-    .s1 { animation-delay: .3s; } .s2 { animation-delay: 1.4s; }
-    .ln { animation: type .5s ease-out backwards; }
-    .bar { transform-origin: 0 0; transform-box: fill-box; animation: sweep .8s ease-out 4s backwards; }
-  </style>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="440" fill="url(#bg)"/>
 
-  <text x="6" y="22" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" letter-spacing="4" fill="#8C8272">040925.XYZ</text>
-  <text x="1194" y="22" text-anchor="end" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" letter-spacing="4" fill="#8C8272">SHANGHAI, CHINA</text>
+    <!-- Breathing aurora orbs -->
+    <circle cx="880" cy="210" r="290" fill="url(#orb1)" class="b1"/>
+    <circle cx="340" cy="270" r="265" fill="url(#orb2)" class="b2"/>
 
-  <line x1="0" y1="46" x2="1200" y2="46" stroke="#3A342B" stroke-width="1"/>
+    <!-- Subtle coordinate dots -->
+    <g fill="#FFFFFF" opacity="0.13">
+      <circle cx="700" cy="68" r="1.1"/><circle cx="760" cy="68" r="1.1"/><circle cx="820" cy="68" r="1.1"/><circle cx="880" cy="68" r="1.1"/><circle cx="940" cy="68" r="1.1"/><circle cx="1000" cy="68" r="1.1"/><circle cx="1060" cy="68" r="1.1"/>
+      <circle cx="700" cy="372" r="1.1"/><circle cx="760" cy="372" r="1.1"/><circle cx="820" cy="372" r="1.1"/><circle cx="880" cy="372" r="1.1"/><circle cx="940" cy="372" r="1.1"/><circle cx="1000" cy="372" r="1.1"/><circle cx="1060" cy="372" r="1.1"/>
+    </g>
 
-  <text class="sign s1" x="6" y="200" font-family="Georgia,'Times New Roman',serif" font-size="118" letter-spacing="-2.5"
-        fill="#E6DFD3" stroke="#E6DFD3" stroke-width="1.2">
-    Yaoyu
-  </text>
-  <text class="sign s2" x="6" y="300" font-family="Georgia,'Times New Roman',serif" font-size="118" letter-spacing="-2.5"
-        fill="#E6DFD3" stroke="#E6DFD3" stroke-width="1.2">
-    Han
-  </text>
+    <!-- Tilted 3D elliptical orbital system -->
+    <g transform="rotate(-18 880 220)">
+      <path d="M 640,220 a 240,78 0 1,0 480,0 a 240,78 0 1,0 -480,0" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+      <path d="M 710,220 a 170,56 0 1,0 340,0 a 170,56 0 1,0 -340,0" fill="none" stroke="#E8A078" stroke-opacity="0.30" stroke-width="1" stroke-dasharray="4 6"/>
+      <path d="M 785,220 a 95,32 0 1,0 190,0 a 95,32 0 1,0 -190,0" fill="none" stroke="#9BB0FF" stroke-opacity="0.20" stroke-width="1"/>
+      <circle cx="880" cy="220" r="26" fill="url(#glass-fill)" stroke="url(#glass-border)" stroke-width="1"/>
+      <circle cx="880" cy="220" r="5" fill="#FFD1B3" filter="url(#glow)"/>
 
-  <line x1="770" y1="120" x2="770" y2="300" stroke="#3A342B" stroke-width="1"/>
+      <circle r="4.5" fill="#FFD6B0" filter="url(#glow)">
+        <animateMotion dur="9s" repeatCount="indefinite" path="M 640,220 a 240,78 0 1,0 480,0 a 240,78 0 1,0 -480,0"/>
+      </circle>
+      <circle r="3.2" fill="#9BB0FF" filter="url(#glow)">
+        <animateMotion dur="6s" repeatCount="indefinite" path="M 710,220 a 170,56 0 1,0 340,0 a 170,56 0 1,0 -340,0"/>
+      </circle>
+      <circle r="2.6" fill="#FFFFFF" opacity="0.85" filter="url(#glow)">
+        <animateMotion dur="4.2s" repeatCount="indefinite" path="M 785,220 a 95,32 0 1,0 190,0 a 95,32 0 1,0 -190,0"/>
+      </circle>
+    </g>
 
-  <g font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#B0A797">
-    <text class="ln" style="animation-delay:2.6s" x="806" y="150">Small tools that keep my own</text>
-    <text class="ln" style="animation-delay:2.9s" x="806" y="190">data on my own machine.</text>
-    <text class="ln" style="animation-delay:3.3s" x="806" y="248">Essays on cities, calendars,</text>
-    <text class="ln" style="animation-delay:3.6s" x="806" y="288">and anything else countable.</text>
+    <!-- Frosted glass hero card -->
+    <rect x="84" y="88" width="540" height="264" rx="20" fill="url(#glass-fill)" stroke="url(#glass-border)" stroke-width="1.2"/>
+    <g clip-path="url(#card-clip)">
+      <rect x="0" y="88" width="180" height="264" fill="url(#sheen)" class="sh"/>
+    </g>
+
+    <!-- Typography inside glass card -->
+    <text x="128" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="3.5" fill="#C9B9A8">040925.XYZ · SHANGHAI</text>
+    <text x="126" y="234" font-family="Georgia,'Times New Roman',serif" font-size="84" letter-spacing="-2" fill="#F8F5F0">Yaoyu Han</text>
+    <line x1="128" y1="268" x2="578" y2="268" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="128" y="308" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="2" fill="#9FA6B8">CRAFT · SYSTEMS · LOCAL-FIRST</text>
+
+    <!-- Hairline outer border -->
+    <rect x="0.5" y="0.5" width="1199" height="439" rx="15.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
   </g>
-  <rect x="806" y="132" width="3" height="32" fill="#D97757" class="cursor"/>
-
-  <rect class="bar" x="0" y="336" width="200" height="3" fill="#D97757"/>
 </svg>
