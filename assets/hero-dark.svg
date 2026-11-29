@@ -4,7 +4,14 @@
 
   <style>
     @keyframes blink { 0%,49.99% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes sign { from { stroke-dasharray: 2400; stroke-dashoffset: 2400; fill-opacity: 0; } 70% { fill-opacity: 0; } to { stroke-dasharray: 2400; stroke-dashoffset: 0; fill-opacity: 1; } }
+    @keyframes type { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+    @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     .cursor { animation: blink 1s step-end infinite; }
+    .sign { animation: sign 2.2s ease-in-out backwards; }
+    .s1 { animation-delay: .3s; } .s2 { animation-delay: 1.4s; }
+    .ln { animation: type .5s ease-out backwards; }
+    .bar { transform-origin: 0 0; transform-box: fill-box; animation: sweep .8s ease-out 4s backwards; }
   </style>
 
   <text x="6" y="22" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" letter-spacing="4" fill="#8C8272">040925.XYZ</text>
@@ -12,11 +19,11 @@
 
   <line x1="0" y1="46" x2="1200" y2="46" stroke="#3A342B" stroke-width="1"/>
 
-  <text x="6" y="200" font-family="Georgia,'Times New Roman',serif" font-size="118" letter-spacing="-2.5"
+  <text class="sign s1" x="6" y="200" font-family="Georgia,'Times New Roman',serif" font-size="118" letter-spacing="-2.5"
         fill="#E6DFD3" stroke="#E6DFD3" stroke-width="1.2">
     Yaoyu
   </text>
-  <text x="6" y="300" font-family="Georgia,'Times New Roman',serif" font-size="118" letter-spacing="-2.5"
+  <text class="sign s2" x="6" y="300" font-family="Georgia,'Times New Roman',serif" font-size="118" letter-spacing="-2.5"
         fill="#E6DFD3" stroke="#E6DFD3" stroke-width="1.2">
     Han
   </text>
@@ -24,12 +31,12 @@
   <line x1="770" y1="120" x2="770" y2="300" stroke="#3A342B" stroke-width="1"/>
 
   <g font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#B0A797">
-    <text x="806" y="150">Small tools that keep my own</text>
-    <text x="806" y="190">data on my own machine.</text>
-    <text x="806" y="248">Essays on cities, calendars,</text>
-    <text x="806" y="288">and anything else countable.</text>
+    <text class="ln" style="animation-delay:2.6s" x="806" y="150">Small tools that keep my own</text>
+    <text class="ln" style="animation-delay:2.9s" x="806" y="190">data on my own machine.</text>
+    <text class="ln" style="animation-delay:3.3s" x="806" y="248">Essays on cities, calendars,</text>
+    <text class="ln" style="animation-delay:3.6s" x="806" y="288">and anything else countable.</text>
   </g>
   <rect x="806" y="132" width="3" height="32" fill="#D97757" class="cursor"/>
 
-  <rect x="0" y="336" width="200" height="3" fill="#D97757"/>
+  <rect class="bar" x="0" y="336" width="200" height="3" fill="#D97757"/>
 </svg>
