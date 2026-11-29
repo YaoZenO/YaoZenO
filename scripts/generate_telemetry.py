@@ -73,7 +73,8 @@ def gh_rest(path: str) -> list | dict:
     return json.loads(out.decode("utf-8"))
 
 
-def fetch_contributions() -> tuple[int, list[tuple[str, int]]]:
+def fetch_contributions() -> tuple[int, int, list[tuple[str, int]]]:
+    """Return (past_year_total, all_time_total, last_30_days)."""
     q1 = f"""{{
       user(login: "{USERNAME}") {{
         contributionsCollection {{
@@ -89,6 +90,7 @@ def fetch_contributions() -> tuple[int, list[tuple[str, int]]]:
     }}"""
     d1 = gh_graphql(q1)["data"]["user"]["contributionsCollection"]
     cal = d1["contributionCalendar"]
+    total_year = int(cal["totalContributions"])
     days = [
         (d["date"], int(d["contributionCount"]))
         for w in cal["weeks"]
@@ -105,8 +107,8 @@ def fetch_contributions() -> tuple[int, list[tuple[str, int]]]:
         d2 = gh_graphql(q2)["data"]["user"]
         total_all_time = sum(int(d2[f"y{y}"]["contributionCalendar"]["totalContributions"]) for y in years)
     else:
-        total_all_time = int(cal["totalContributions"])
-    return total_all_time, days[-30:]
+        total_all_time = total_year
+    return total_year, total_all_time, days[-30:]
 
 
 def fetch_recent_repos() -> list[str]:
@@ -192,6 +194,7 @@ def build_curve(days: list[tuple[str, int]]) -> tuple[str, str, tuple[float, flo
 def render_svg(
     *,
     mode: str,
+    total_year: int,
     total_all_time: int,
     days: list[tuple[str, int]],
     recent_repos: list[str],
@@ -243,8 +246,8 @@ def render_svg(
     axis_labels_svg = "\n".join(axis_labels)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="848" height="444" viewBox="0 0 848 444" role="img" aria-labelledby="t d">
-  <title id="t">Yaoyu Han (YaoO) — Live Telemetry</title>
-  <desc id="d">Yaoyu Han (YaoO), Shanghai. Be water, my friend. {sum_30d} commits in the last 30 days, {total_all_time} all-time contributions. Active: {active_repo}. Recent repos: {repos_str}. Shanghai {temp} {weather_label}, 040925.xyz {site_status} ({site_ms}).</desc>
+  <title id="t">Yaoyu Han / YaoO — Live Telemetry</title>
+  <desc id="d">Yaoyu Han (YaoO), Shanghai. Be water, my friend. {sum_30d} commits in the last 30 days, {total_year} past year, {total_all_time} all-time. Active: {active_repo}. Recent repos: {repos_str}. Shanghai {temp} {weather_label}, 040925.xyz {site_status} ({site_ms}).</desc>
   <defs>
     <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{accent}" stop-opacity="{area_top}"/>
@@ -271,18 +274,27 @@ def render_svg(
   <!-- Single unified expanded canvas -->
   <rect x="0.5" y="0.5" width="847" height="443" rx="14" fill="{bg}" stroke="{border}" stroke-width="1"/>
 
-  <!-- Left: Main calligraphic signature "Yaoyu Han" -->
-  <g transform="translate(22, 16) scale(0.92)" fill="none" stroke="{ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path pathLength="100" class="sig1" d="M 16,24 C 20,12 26,10 27,20 C 28,30 24,38 30,37 C 37,35 45,20 51,11 C 46,28 38,54 31,66 C 27,72 20,73 19,67 C 19,60 32,49 47,42"/>
-    <path pathLength="100" class="sig2" d="M 66,38 C 60,34 52,38 51,46 C 50,52 56,54 62,48 C 65,45 67,40 68,38 C 66,46 66,52 71,52 C 76,52 80,45 84,41 C 80,44 79,52 85,52 C 91,52 95,45 92,40 C 89,37 83,39 83,44 C 85,48 94,46 100,40 C 98,46 98,52 103,52 C 108,52 114,44 117,38 C 113,52 108,67 101,73 C 96,77 91,74 93,67 C 96,60 109,52 121,44 C 123,41 125,38 126,38 C 123,45 123,52 128,52 C 133,52 138,45 141,38 C 139,46 139,52 145,52 C 150,52 155,48 160,44"/>
-    <path pathLength="100" class="sig3" d="M 184,14 C 179,28 173,45 170,56 M 204,13 C 199,28 193,45 190,56 M 170,38 C 182,34 198,32 211,33"/>
-    <path pathLength="100" class="sig4" d="M 226,38 C 220,34 212,38 211,46 C 210,52 216,54 222,48 C 225,45 227,40 228,38 C 226,46 226,52 232,52 C 237,52 241,45 245,38 C 243,44 241,51 241,52 C 245,44 251,38 256,39 C 260,40 257,49 262,51 C 268,53 280,47 296,43"/>
+  <!-- Left: Variable-width fountain-pen calligraphic signature "Yaoyu Han" -->
+  <g transform="translate(22, 16) scale(0.92)" fill="none" stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Y -->
+    <path pathLength="100" class="sig1" stroke-width="1.2" d="M 12,26 C 17,12 23,10 24,20 M 24,36 C 32,34 42,20 50,8 M 30,66 C 24,74 16,74 18,64 C 20,54 36,44 52,38"/>
+    <path pathLength="100" class="sig1" stroke-width="3.3" d="M 24,18 C 25,26 23,33 26,36 M 50,9 C 44,28 37,52 30,66"/>
+    <!-- aoyu -->
+    <path pathLength="100" class="sig2" stroke-width="1.2" d="M 66,38 C 58,34 50,40 52,48 C 54,54 62,50 68,38 M 70,51 C 76,52 82,42 87,39 C 93,36 96,44 90,50 C 84,54 80,46 86,40 M 96,46 C 102,44 106,38 109,38 M 111,51 C 116,50 122,42 125,38 M 114,68 C 108,76 100,74 103,65 C 106,56 122,46 134,38 M 136,51 C 142,50 148,42 151,38 M 153,51 C 160,52 168,46 176,41"/>
+    <path pathLength="100" class="sig2" stroke-width="2.9" d="M 68,38 C 66,44 66,49 70,51 M 109,38 C 107,44 107,49 111,51 M 125,38 C 122,49 118,60 114,68 M 134,38 C 132,44 132,49 136,51 M 151,38 C 149,44 149,49 153,51"/>
+    <!-- H -->
+    <path pathLength="100" class="sig3" stroke-width="3.3" d="M 196,12 C 190,28 184,45 180,58 M 218,10 C 212,27 206,45 202,58"/>
+    <path pathLength="100" class="sig3" stroke-width="1.3" d="M 178,38 C 194,33 212,30 228,31"/>
+    <!-- an -->
+    <path pathLength="100" class="sig4" stroke-width="1.2" d="M 244,38 C 236,34 228,40 230,48 C 232,54 240,50 246,38 M 248,51 C 254,51 259,43 263,38 M 261,51 C 266,42 273,37 278,38 M 280,50 C 288,53 302,46 318,41"/>
+    <path pathLength="100" class="sig4" stroke-width="2.9" d="M 246,38 C 244,44 244,49 248,51 M 263,38 C 261,44 260,48 261,51 M 278,38 C 279,43 277,48 280,50"/>
   </g>
 
-  <!-- Slash divider + smaller secondary signature "YaoO" -->
-  <line x1="312" y1="68" x2="326" y2="38" stroke="{muted}" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/>
-  <g transform="translate(332, 34) scale(0.56)" fill="none" stroke="{accent}" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
-    <path pathLength="100" class="sig5" d="M 14,22 C 18,10 24,9 25,19 C 26,29 22,36 28,35 C 35,33 43,19 48,10 C 43,27 36,52 29,63 C 25,69 19,69 18,63 C 18,57 30,47 44,40 M 64,37 C 58,33 50,37 49,45 C 48,51 54,53 60,47 C 63,44 65,39 66,37 C 64,45 64,51 70,51 C 75,51 79,44 83,40 C 79,43 78,51 84,51 C 90,51 94,44 91,39 C 88,36 82,38 82,43 C 84,47 93,45 100,38 M 126,18 C 113,18 102,31 102,44 C 102,55 113,58 125,52 C 138,45 144,30 138,21 C 133,15 123,16 117,22"/>
+  <!-- Slash divider + smaller variable-width handwritten "YaoO" -->
+  <line x1="326" y1="68" x2="340" y2="38" stroke="{muted}" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/>
+  <g transform="translate(346, 33) scale(0.56)" fill="none" stroke="{accent}" stroke-linecap="round" stroke-linejoin="round" opacity="0.94">
+    <path pathLength="100" class="sig5" stroke-width="1.7" d="M 12,24 C 17,10 23,9 24,19 M 24,35 C 32,33 42,19 49,8 M 29,63 C 23,70 16,70 18,61 C 20,52 34,43 48,38 M 64,37 C 57,33 49,39 51,46 C 53,52 61,48 66,37 M 68,50 C 74,50 80,41 85,38 C 91,35 94,43 88,49 C 82,53 78,45 84,39 M 126,18 C 113,18 102,31 102,44 C 102,55 113,58 125,52 C 138,45 144,30 138,21 C 133,15 123,16 117,22"/>
+    <path pathLength="100" class="sig5" stroke-width="3.8" d="M 24,18 C 25,25 23,32 26,35 M 49,9 C 43,27 36,50 29,63 M 66,37 C 64,43 64,48 68,50"/>
   </g>
 
   <!-- Motto with generous breathing room below signature -->
@@ -320,23 +332,26 @@ def render_svg(
 
   <line x1="32" y1="324" x2="816" y2="324" stroke="{border}" stroke-width="1"/>
 
-  <!-- Bottom telemetry strip: 30D, All-Time, Recently Pushed + Active, Updated -->
-  <text x="32" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">LAST 30 DAYS</text>
-  <text x="32" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="{ink}">{sum_30d} <tspan font-size="11" font-weight="400" fill="{muted}">commits</tspan></text>
+  <!-- Bottom telemetry strip: 30D + Past Year + All Time + Recently Pushed/Active + Updated -->
+  <text x="32" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="{muted}">30 DAYS</text>
+  <text x="32" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="{ink}">{sum_30d}</text>
 
-  <text x="182" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">ALL TIME</text>
-  <text x="182" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="{ink}">{total_all_time} <tspan font-size="11" font-weight="400" fill="{muted}">total</tspan></text>
+  <text x="128" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="{muted}">PAST YEAR</text>
+  <text x="128" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="{ink}">{total_year}</text>
 
-  <text x="326" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">RECENTLY PUSHED REPOS</text>
-  <text x="326" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="{ink}">{repos_str}</text>
-  <text x="326" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="{teal}">ACTIVE: {active_repo}</text>
+  <text x="236" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="{muted}">ALL TIME</text>
+  <text x="236" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="{ink}">{total_all_time}</text>
 
-  <text x="816" y="347" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">UPDATED</text>
+  <text x="348" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="{muted}">RECENTLY PUSHED REPOS</text>
+  <text x="348" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="{ink}">{repos_str}</text>
+  <text x="348" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="{teal}">ACTIVE: {active_repo}</text>
+
+  <text x="816" y="347" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="{muted}">UPDATED</text>
   <text x="816" y="370" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="{sub}">{updated_str}</text>
 
   <!-- Minimal single-line personal footer: Games & TV -->
   <line x1="32" y1="406" x2="816" y2="406" stroke="{border}" stroke-width="1" stroke-dasharray="2 4"/>
-  <text x="32" y="428" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="0.2" fill="{muted}">OFF SCREEN  <tspan fill="{sub}">CS2 · LoL · Esports Manager 2026</tspan>  /  <tspan fill="{sub}">Peaky Blinders · Breaking Bad · Better Call Saul · Narcos · Prison Break</tspan></text>
+  <text x="32" y="428" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="0.4" fill="{muted}">OFF SCREEN  <tspan fill="{sub}">CS2 · LoL</tspan>  /  <tspan fill="{sub}">Peaky Blinders · Breaking Bad · Better Call Saul · Narcos · Prison Break</tspan></text>
 </svg>
 """
 
@@ -345,7 +360,7 @@ def main() -> None:
     cst = dt.timezone(dt.timedelta(hours=8))
     now_cst = dt.datetime.now(cst)
 
-    total_all_time, last_30d = fetch_contributions()
+    total_year, total_all_time, last_30d = fetch_contributions()
     recent_repos = fetch_recent_repos()
     temp, weather_label = fetch_shanghai_weather()
     site_status, site_ms, site_ok = probe_site()
@@ -354,6 +369,7 @@ def main() -> None:
     for mode in ("light", "dark"):
         svg = render_svg(
             mode=mode,
+            total_year=total_year,
             total_all_time=total_all_time,
             days=last_30d,
             recent_repos=recent_repos,
@@ -367,7 +383,7 @@ def main() -> None:
         (ASSETS_DIR / f"telemetry-{mode}.svg").write_text(svg, encoding="utf-8")
 
     print(
-        f"Generated telemetry SVGs: {sum(v for _, v in last_30d)}/30d, {total_all_time}/all-time, "
+        f"Generated telemetry SVGs: {sum(v for _, v in last_30d)}/30d, {total_year}/yr, {total_all_time}/all-time, "
         f"repos {', '.join(recent_repos)}, Shanghai {temp} {weather_label}, site {site_status} ({site_ms})"
     )
 
