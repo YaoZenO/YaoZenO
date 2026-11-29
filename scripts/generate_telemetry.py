@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate unified GitHub profile SVGs (live telemetry + matching clickable work/link modules)."""
+"""Generate a single unified live-telemetry GitHub profile SVG (light & dark)."""
 
 from __future__ import annotations
 
@@ -37,31 +37,6 @@ WMO_LABELS = {
     82: "HEAVY SHOWERS",
     95: "THUNDERSTORM",
 }
-
-PROJECTS = [
-    ("01", "work-01", "Ties", "Private archive of people: facts, timelines, instant search", "VUE · 2026", "#E85322"),
-    ("02", "work-02", "Asset tracker", "What everything I own actually costs me per day", "TAURI 2 · 2026", "#E85322"),
-    ("03", "work-03", "kasai-space", "Personal site & data index with a Git-backed admin panel", "ASTRO · 2025–", "#22C55E"),
-    ("04", "work-04", "Campus resources", "Course material across roles, with a teaching assistant", "DJANGO · 2025", "#8C919B"),
-]
-
-LINKS = [
-    ("link-site", "SITE", "040925.xyz", "Personal site & index", "#E85322"),
-    ("link-ig", "INSTAGRAM", "@yaozenx", "Off screen · Shanghai", "#8C919B"),
-]
-
-
-def palette(mode: str) -> dict[str, str]:
-    dark = mode == "dark"
-    return {
-        "bg": "#16181D" if dark else "#F5F4F0",
-        "tile": "#13151A" if dark else "#FAF9F6",
-        "border": "#2A2D35" if dark else "#D8D6CE",
-        "ink": "#F4F4F5" if dark else "#141413",
-        "sub": "#A1A6B0" if dark else "#4C4A44",
-        "muted": "#7B808A" if dark else "#63615A",
-        "label": "#717680" if dark else "#78756D",
-    }
 
 
 def gh_graphql(query: str) -> dict:
@@ -155,13 +130,14 @@ def probe_site() -> tuple[str, str, bool]:
         with urllib.request.urlopen(req, timeout=10) as resp:
             ms = int((time.monotonic() - t0) * 1000)
             ok = 200 <= resp.status < 400
-            return f"{resp.status} OK" if ok else f"HTTP {resp.status}", f"{ms} ms", ok
+            return f"{resp.status} OK" if ok else f"HTTP {resp.status}", f"{ms}ms", ok
     except Exception:
-        return "OFFLINE", "-- ms", False
+        return "OFFLINE", "--", False
 
 
-def build_curve(values: list[int], y_top: float, y_bot: float) -> tuple[str, str, str]:
-    x0, x1 = 32.0, 546.0
+def build_curve(values: list[int], dark: bool) -> tuple[str, str, str, tuple[float, float, int]]:
+    x0, x1 = 32.0, 816.0
+    y_top, y_bot = 114.0, 232.0
     max_v = max(values) if values and max(values) > 0 else 1
 
     pts = []
@@ -180,20 +156,23 @@ def build_curve(values: list[int], y_top: float, y_bot: float) -> tuple[str, str
     line_d = " ".join(line_parts)
     area_d = f"{line_d} L {x1:.1f},{y_bot:.1f} L {x0:.1f},{y_bot:.1f} Z"
 
+    # Find first peak for callout
+    peak_pt = max(pts, key=lambda t: t[2])
     threshold = max(int(max_v * 0.65), 1)
+    peak_fill = "#0F1115" if dark else "#F7F6F2"
     dots = []
     for x, y, v in pts:
         if v >= threshold:
-            is_peak = v == max_v
-            r = "3.8" if is_peak else "2.5"
-            fill = "#FFFFFF" if is_peak else "#E85322"
+            is_peak = (x == peak_pt[0] and y == peak_pt[1])
+            r = "4.2" if is_peak else "2.6"
+            fill = peak_fill if is_peak else "#E85322"
             dots.append(
-                f'      <circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="#E85322" stroke-width="1.6"/>'
+                f'      <circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="#E85322" stroke-width="2"/>'
             )
-    return line_d, area_d, "\n".join(dots)
+    return line_d, area_d, "\n".join(dots), peak_pt
 
 
-def render_telemetry_svg(
+def render_svg(
     *,
     mode: str,
     total_year: int,
@@ -206,124 +185,99 @@ def render_telemetry_svg(
     site_ok: bool,
     cst_now: dt.datetime,
 ) -> str:
-    p = palette(mode)
+    dark = mode == "dark"
+    bg = "#0F1115" if dark else "#F7F6F2"
+    border = "#23262E" if dark else "#E2DFD7"
+    grid = "#FFFFFF" if dark else "#141413"
+    grid_op = "0.055" if dark else "0.06"
+    ink = "#F4F4F5" if dark else "#161513"
+    sub = "#9EA3AE" if dark else "#5E5B54"
+    muted = "#6E737D" if dark else "#848078"
+    accent = "#F06435" if dark else "#D94A1E"
+    area_top = "0.28" if dark else "0.20"
+    scan_col = "#FFFFFF" if dark else "#141413"
+    scan_op = "0.22" if dark else "0.14"
+
     sum_30d = sum(values)
-    peak = max(values) if values else 0
-    # Shifted down by 76px to house the integrated identity header
-    line_d, area_d, dots_svg = build_curve(values, 170.0, 262.0)
+    line_d, area_d, dots_svg, (px, py, peak_v) = build_curve(values, dark)
 
-    active_repo = html.escape(recent_repos[0])
-    repos_line = html.escape(" · ".join(recent_repos))
-    if len(repos_line) > 30:
-        repos_line = repos_line[:29] + "…"
+    # Keep peak label inside bounds
+    peak_lbl_x = min(max(px, 72.0), 776.0)
+    peak_lbl_y = max(py - 12.0, 106.0)
 
-    synced_str = cst_now.strftime("%Y-%m-%d %H:%M CST")
-    clock_str = cst_now.strftime("%H:%M CST")
+    repos_str = html.escape(" · ".join(recent_repos))
+    synced_str = cst_now.strftime("%H:%M CST")
     probe_dot = "#22C55E" if site_ok else "#EF4444"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="848" height="334" viewBox="0 0 848 334" role="img" aria-labelledby="t d">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="848" height="316" viewBox="0 0 848 316" role="img" aria-labelledby="t d">
   <title id="t">Yaoyu Han — Live Telemetry</title>
-  <desc id="d">Yaoyu Han, Shanghai. Auto-generated telemetry: {sum_30d} commits in the last 30 days, {total_year} this year, Shanghai {temp} {weather_label}, 040925.xyz {site_status} in {site_ms}.</desc>
+  <desc id="d">Yaoyu Han, Shanghai. {sum_30d} commits in the last 30 days, {total_year} this year. Shanghai {temp} {weather_label}, 040925.xyz {site_status} ({site_ms}).</desc>
   <defs>
     <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E85322" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#E85322" stop-opacity="0.01"/>
+      <stop offset="0%" stop-color="{accent}" stop-opacity="{area_top}"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="plot-clip">
-      <rect x="28" y="160" width="522" height="106" rx="4"/>
+      <rect x="30" y="96" width="788" height="140"/>
     </clipPath>
     <style>
-      @keyframes blinkDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-      @keyframes scanLine {{ 0% {{ transform: translateX(0); opacity: 0.85; }} 100% {{ transform: translateX(522px); opacity: 0.15; }} }}
-      @keyframes traceIn  {{ from {{ stroke-dashoffset: 900; }} to {{ stroke-dashoffset: 0; }} }}
-      .led   {{ animation: blinkDot 2.2s ease-in-out infinite; }}
-      .scan  {{ animation: scanLine 5.5s linear infinite; }}
-      .trace {{ stroke-dasharray: 900; animation: traceIn 1.8s cubic-bezier(.2,.8,.2,1) backwards; }}
+      @keyframes blinkDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.28; }} }}
+      @keyframes scanLine {{ 0% {{ transform: translateX(0); opacity: 0.9; }} 100% {{ transform: translateX(788px); opacity: 0.1; }} }}
+      @keyframes traceIn  {{ from {{ stroke-dashoffset: 100; }} to {{ stroke-dashoffset: 0; }} }}
+      .led   {{ animation: blinkDot 2.4s ease-in-out infinite; }}
+      .scan  {{ animation: scanLine 6.5s linear infinite; }}
+      .trace {{ stroke-dasharray: 100; animation: traceIn 1.6s cubic-bezier(.2,.8,.2,1) backwards; }}
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="847" height="333" rx="12" fill="{p['bg']}" stroke="{p['border']}" stroke-width="1"/>
+  <!-- Single unified borderless-feel canvas (zero nested boxes) -->
+  <rect x="0.5" y="0.5" width="847" height="315" rx="14" fill="{bg}" stroke="{border}" stroke-width="1"/>
 
-  <!-- Top status bar -->
-  <circle cx="24" cy="20" r="4" fill="#22C55E" class="led"/>
-  <text x="38" y="24" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1.6" fill="{p['muted']}">YAOZENO · LIVE TELEMETRY</text>
-  <text x="826" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1.2" fill="{p['muted']}">SYNCED {synced_str}</text>
-  <line x1="0" y1="40" x2="848" y2="40" stroke="{p['border']}" stroke-width="1"/>
+  <!-- Header: Identity left, live sensors right -->
+  <text x="32" y="44" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Helvetica,sans-serif" font-size="24" font-weight="700" letter-spacing="-0.8" fill="{ink}">Yaoyu Han</text>
+  <text x="32" y="66" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Helvetica,sans-serif" font-size="12.5" fill="{sub}">Local-first tools that keep my own data on my own machine.</text>
 
-  <!-- Integrated identity strip -->
-  <text x="22" y="84" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Helvetica,sans-serif" font-size="30" font-weight="700" letter-spacing="-1" fill="{p['ink']}">Yaoyu Han</text>
-  <rect x="186" y="66" width="1" height="22" fill="{p['border']}"/>
-  <text x="204" y="75" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Helvetica,sans-serif" font-size="13" fill="{p['sub']}">Small tools that keep my own data on my own machine.</text>
-  <text x="204" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.8" fill="{p['label']}">CS · SHANGHAI MARITIME UNIV. '26  /  350 CITIES · 2021–2036 HOLIDAYS · 12 ZODIAC</text>
-  <line x1="20" y1="114" x2="828" y2="114" stroke="{p['border']}" stroke-width="1"/>
+  <circle cx="526" cy="37" r="3.5" fill="{probe_dot}" class="led"/>
+  <text x="537" y="41" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.8" fill="{ink}">040925.XYZ <tspan fill="{muted}">{html.escape(site_status)} · {html.escape(site_ms)}</tspan></text>
+  <text x="816" y="65" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.8" fill="{muted}">SHANGHAI {html.escape(temp)} {html.escape(weather_label)} · 31.23°N 121.47°E</text>
 
-  <!-- Left: 30-day commit waveform -->
-  <rect x="20" y="132" width="538" height="182" rx="8" fill="#121316" stroke="#27292F" stroke-width="1"/>
-  <text x="34" y="151" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1.5" fill="#8C919B">COMMIT ACTIVITY · LAST 30 DAYS</text>
-  <text x="544" y="151" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#E85322">PEAK {peak} / DAY</text>
+  <line x1="32" y1="84" x2="816" y2="84" stroke="{border}" stroke-width="1"/>
 
+  <!-- Full-width real 30-day commit waveform -->
   <g clip-path="url(#plot-clip)">
-    <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
-      <line x1="28" y1="186" x2="550" y2="186"/>
-      <line x1="28" y1="214" x2="550" y2="214"/>
-      <line x1="28" y1="242" x2="550" y2="242"/>
-      <line x1="158" y1="160" x2="158" y2="266"/>
-      <line x1="289" y1="160" x2="289" y2="266"/>
-      <line x1="420" y1="160" x2="420" y2="266"/>
+    <g stroke="{grid}" stroke-opacity="{grid_op}" stroke-width="1">
+      <line x1="32" y1="120" x2="816" y2="120"/>
+      <line x1="32" y1="158" x2="816" y2="158"/>
+      <line x1="32" y1="196" x2="816" y2="196"/>
+      <line x1="32" y1="232" x2="816" y2="232"/>
+      <line x1="228" y1="98" x2="228" y2="232"/>
+      <line x1="424" y1="98" x2="424" y2="232"/>
+      <line x1="620" y1="98" x2="620" y2="232"/>
     </g>
+
     <path d="{area_d}" fill="url(#area-grad)"/>
-    <path d="{line_d}" class="trace" fill="none" stroke="#E85322" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="{line_d}" pathLength="100" class="trace" fill="none" stroke="{accent}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
     <g>
 {dots_svg}
     </g>
-    <line class="scan" x1="28" y1="160" x2="28" y2="266" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    <text x="{peak_lbl_x:.1f}" y="{peak_lbl_y:.1f}" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="600" letter-spacing="1" fill="{accent}">PEAK {peak_v}</text>
+    <line class="scan" x1="32" y1="98" x2="32" y2="232" stroke="{scan_col}" stroke-opacity="{scan_op}" stroke-width="1"/>
   </g>
 
-  <line x1="34" y1="278" x2="544" y2="278" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-  <text x="34" y="299" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#F4F4F5">{sum_30d} <tspan fill="#8C919B">COMMITS / 30D</tspan></text>
-  <text x="236" y="299" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#F4F4F5">{total_year} <tspan fill="#8C919B">CONTRIB / YR</tspan></text>
-  <text x="544" y="299" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#2DD4BF">ACTIVE: {active_repo}</text>
+  <line x1="32" y1="252" x2="816" y2="252" stroke="{border}" stroke-width="1"/>
 
-  <!-- Right: 3 live sensor tiles -->
-  <rect x="574" y="132" width="254" height="54" rx="8" fill="{p['tile']}" stroke="{p['border']}" stroke-width="1"/>
-  <text x="588" y="151" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.4" fill="{p['label']}">SHANGHAI · 31.23°N 121.47°E</text>
-  <text x="588" y="174" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" font-weight="700" fill="{p['ink']}">{html.escape(temp)}</text>
-  <text x="814" y="173" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="{p['muted']}">{html.escape(weather_label)} · {clock_str}</text>
+  <!-- Clean 4-column typographic telemetry footer (zero boxes) -->
+  <text x="32" y="274" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">LAST 30 DAYS</text>
+  <text x="32" y="295" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="{ink}">{sum_30d} <tspan font-size="11" font-weight="400" fill="{muted}">commits</tspan></text>
 
-  <rect x="574" y="196" width="254" height="54" rx="8" fill="{p['tile']}" stroke="{p['border']}" stroke-width="1"/>
-  <text x="588" y="215" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.4" fill="{p['label']}">SITE PROBE · 040925.XYZ</text>
-  <circle cx="593" cy="233" r="4" fill="{probe_dot}"/>
-  <text x="605" y="238" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="{p['ink']}">{html.escape(site_status)}</text>
-  <text x="814" y="237" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="600" fill="#E85322">{html.escape(site_ms)}</text>
+  <text x="196" y="274" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">PAST YEAR</text>
+  <text x="196" y="295" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="{ink}">{total_year} <tspan font-size="11" font-weight="400" fill="{muted}">total</tspan></text>
 
-  <rect x="574" y="260" width="254" height="54" rx="8" fill="{p['tile']}" stroke="{p['border']}" stroke-width="1"/>
-  <text x="588" y="279" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.4" fill="{p['label']}">RECENTLY PUSHED REPOS</text>
-  <text x="588" y="301" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="600" fill="{p['ink']}">{repos_line}</text>
-</svg>
-"""
+  <text x="364" y="274" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">RECENTLY ACTIVE</text>
+  <text x="364" y="295" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="{ink}">{repos_str}</text>
 
-
-def render_work_row_svg(mode: str, num: str, title: str, desc: str, meta: str, dot: str) -> str:
-    p = palette(mode)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="848" height="54" viewBox="0 0 848 54" role="img" aria-label="{html.escape(title)} — {html.escape(desc)}">
-  <rect x="0.5" y="0.5" width="847" height="53" rx="10" fill="{p['bg']}" stroke="{p['border']}" stroke-width="1"/>
-  <circle cx="24" cy="27" r="3.5" fill="{dot}"/>
-  <text x="40" y="31" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1.2" fill="{p['label']}">{num}</text>
-  <text x="74" y="32" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Helvetica,sans-serif" font-size="15" font-weight="600" fill="{p['ink']}">{html.escape(title)}</text>
-  <text x="234" y="31" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,Helvetica,sans-serif" font-size="13" fill="{p['sub']}">{html.escape(desc)}</text>
-  <text x="826" y="31" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="1" fill="{p['muted']}">{html.escape(meta)}  ↗</text>
-</svg>
-"""
-
-
-def render_link_tile_svg(mode: str, tag: str, title: str, sub: str, accent: str) -> str:
-    p = palette(mode)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="46" viewBox="0 0 420 46" role="img" aria-label="{html.escape(title)}">
-  <rect x="0.5" y="0.5" width="419" height="45" rx="9" fill="{p['bg']}" stroke="{p['border']}" stroke-width="1"/>
-  <circle cx="20" cy="23" r="3.2" fill="{accent}"/>
-  <text x="34" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1.4" fill="{p['label']}">{html.escape(tag)}</text>
-  <text x="122" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="{p['ink']}">{html.escape(title)}</text>
-  <text x="400" y="27" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="{p['muted']}">{html.escape(sub)} ↗</text>
+  <text x="816" y="274" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.4" fill="{muted}">ACTIONS SYNC</text>
+  <text x="816" y="295" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="{sub}">{synced_str}</text>
 </svg>
 """
 
@@ -339,34 +293,22 @@ def main() -> None:
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for mode in ("light", "dark"):
-        (ASSETS_DIR / f"telemetry-{mode}.svg").write_text(
-            render_telemetry_svg(
-                mode=mode,
-                total_year=total_year,
-                values=last_30d,
-                recent_repos=recent_repos,
-                temp=temp,
-                weather_label=weather_label,
-                site_status=site_status,
-                site_ms=site_ms,
-                site_ok=site_ok,
-                cst_now=now_cst,
-            ),
-            encoding="utf-8",
+        svg = render_svg(
+            mode=mode,
+            total_year=total_year,
+            values=last_30d,
+            recent_repos=recent_repos,
+            temp=temp,
+            weather_label=weather_label,
+            site_status=site_status,
+            site_ms=site_ms,
+            site_ok=site_ok,
+            cst_now=now_cst,
         )
-        for num, slug, title, desc, meta, dot in PROJECTS:
-            (ASSETS_DIR / f"{slug}-{mode}.svg").write_text(
-                render_work_row_svg(mode, num, title, desc, meta, dot),
-                encoding="utf-8",
-            )
-        for slug, tag, title, sub, accent in LINKS:
-            (ASSETS_DIR / f"{slug}-{mode}.svg").write_text(
-                render_link_tile_svg(mode, tag, title, sub, accent),
-                encoding="utf-8",
-            )
+        (ASSETS_DIR / f"telemetry-{mode}.svg").write_text(svg, encoding="utf-8")
 
     print(
-        f"Generated unified SVGs: {sum(last_30d)}/30d, {total_year}/yr, "
+        f"Generated unified telemetry SVGs: {sum(last_30d)}/30d, {total_year}/yr, "
         f"Shanghai {temp} {weather_label}, site {site_status} ({site_ms})"
     )
 
