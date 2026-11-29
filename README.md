@@ -12,15 +12,15 @@ Most of what I make starts as a private annoyance. A relationship I could not re
 ## Work
 
 - **[Ties](https://www.040925.xyz/projects/Ties/)** — a private archive of the people in my life: facts, timelines, search. <sub>Vue · 2026</sub>
-- **Asset tracker** — what everything I own actually costs me per day. <sub>Tauri 2 · 2026</sub>
+- **[Asset tracker](https://github.com/YaoZenO/asset-tracker)** — what everything I own actually costs me per day. <sub>Tauri 2 · 2026</sub>
 - **[kasai-space](https://www.040925.xyz/now/)** — this site, with its own Git-backed admin panel. <sub>Astro · 2025 –</sub>
-- **Campus resources** — course material across roles, with a teaching assistant. <sub>Django · 2025</sub>
+- **[Campus resources](https://github.com/YaoZenO/campus-resource-platform)** — course material across roles, with a teaching assistant. <sub>Django · 2025</sub>
 
 ## Essays
 
-- **Is a longer metro really a stronger economy?** — 43 cities, ρ = 0.870, and why the rankings disagree.
-- **How big is a 70B model, actually** — what 140 / 70 / 35 GB of weights do to one 80 GB card.
-- **Make the skeleton first, then make it good** — on shipping the real structure before the polish.
+- **[Is a longer metro really a stronger economy?](https://www.040925.xyz/2026/11/01/metro-vs-gdp-rank-mismatch/)** — 43 cities, ρ = 0.870, and why the rankings disagree.
+- **[How big is a 70B model, actually](https://www.040925.xyz/2026/11/04/70b-to-cluster/)** — what 140 / 70 / 35 GB of weights do to one 80 GB card.
+- **[Make the skeleton first, then make it good](https://www.040925.xyz/2026/10/18/empty-card-and-latest-post/)** — on shipping the real structure before the polish.
 
 <details>
 <summary>Off screen</summary>
