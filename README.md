@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img alt="Yaoyu Han" src="assets/hero-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg">
+  <img alt="YaoZenO Live Telemetry" src="assets/telemetry-light.svg" width="100%">
 </picture>
 
 I build small tools that keep my own data on my own machine, and I write about cities, calendars, and anything else that can be counted. Computer science, Shanghai Maritime University, 2026.
