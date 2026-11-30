@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="848" height="444" viewBox="0 0 848 444" role="img" aria-labelledby="t d">
   <title id="t">Yaoyu Han / YaoO — Live Telemetry</title>
-  <desc id="d">Yaoyu Han (YaoO), Shanghai. Be water, my friend. 397 commits in the last 30 days, 876 past year, 878 all-time. Active: WindowsTools. Recent repos: WindowsTools · chorus · kasai-space. Shanghai 20.3°C CLEAR, 040925.xyz 200 OK (208ms).</desc>
+  <desc id="d">Yaoyu Han (YaoO), Shanghai. Be water, my friend. 397 commits in the last 30 days, 876 past year, 878 all-time. Active: WindowsTools. Recent repos: WindowsTools · chorus · kasai-space. Shanghai 12.1°C CLEAR, 040925.xyz 200 OK (188ms).</desc>
   <defs>
     <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#D94A1E" stop-opacity="0.20"/>
@@ -49,8 +49,8 @@
   <circle cx="770" cy="37" r="3.5" fill="#22C55E" class="led"/>
   <text x="779" y="41" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#15803D">LIVE</text>
 
-  <text x="816" y="82" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#161513"><tspan fill="#22C55E">●</tspan> 040925.XYZ <tspan fill="#848078">200 OK · 208ms</tspan></text>
-  <text x="816" y="110" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#848078">SHANGHAI 20.3°C CLEAR · 31.23°N 121.47°E</text>
+  <text x="816" y="82" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#161513"><tspan fill="#22C55E">●</tspan> 040925.XYZ <tspan fill="#848078">200 OK · 188ms</tspan></text>
+  <text x="816" y="110" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#848078">SHANGHAI 12.1°C CLEAR · 31.23°N 121.47°E</text>
 
   <line x1="32" y1="130" x2="816" y2="130" stroke="#E2DFD7" stroke-width="1"/>
 
@@ -97,7 +97,7 @@
   <text x="348" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#0F766E">ACTIVE: WindowsTools</text>
 
   <text x="816" y="347" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#848078">UPDATED</text>
-  <text x="816" y="370" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#56534C">12:38 CST</text>
+  <text x="816" y="370" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#56534C">01:30 CST</text>
 
   <!-- Minimal single-line personal footer: Games & TV -->
   <line x1="32" y1="406" x2="816" y2="406" stroke="#E2DFD7" stroke-width="1" stroke-dasharray="2 4"/>
