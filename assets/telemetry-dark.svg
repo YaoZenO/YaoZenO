@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="848" height="444" viewBox="0 0 848 444" role="img" aria-labelledby="t d">
   <title id="t">Yaoyu Han / YaoO — Live Telemetry</title>
-  <desc id="d">Yaoyu Han (YaoO), Shanghai. Be water, my friend. 397 commits in the last 30 days, 876 past year, 878 all-time. Active: WindowsTools. Recent repos: WindowsTools · chorus · kasai-space. Shanghai 12.1°C CLEAR, 040925.xyz 200 OK (188ms).</desc>
+  <desc id="d">Yaoyu Han (YaoO), Shanghai. Be water, my friend. 367 commits in the last 30 days, 878 past year, 880 all-time. Active: WindowsTools. Recent repos: WindowsTools · chorus · kasai-space. Shanghai 21.5°C CLEAR, 040925.xyz 200 OK (72ms).</desc>
   <defs>
     <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#F06435" stop-opacity="0.28"/>
@@ -49,8 +49,8 @@
   <circle cx="770" cy="37" r="3.5" fill="#22C55E" class="led"/>
   <text x="779" y="41" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#4ADE80">LIVE</text>
 
-  <text x="816" y="82" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#F4F4F5"><tspan fill="#22C55E">●</tspan> 040925.XYZ <tspan fill="#6E737D">200 OK · 188ms</tspan></text>
-  <text x="816" y="110" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#6E737D">SHANGHAI 12.1°C CLEAR · 31.23°N 121.47°E</text>
+  <text x="816" y="82" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#F4F4F5"><tspan fill="#22C55E">●</tspan> 040925.XYZ <tspan fill="#6E737D">200 OK · 72ms</tspan></text>
+  <text x="816" y="110" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.6" fill="#6E737D">SHANGHAI 21.5°C CLEAR · 31.23°N 121.47°E</text>
 
   <line x1="32" y1="130" x2="816" y2="130" stroke="#23262E" stroke-width="1"/>
 
@@ -66,38 +66,38 @@
       <line x1="599.7" y1="140" x2="599.7" y2="288"/>
     </g>
 
-    <path d="M 32.0,197.0 C 45.5,197.0 45.5,256.7 59.0,256.7 C 72.6,256.7 72.6,288.0 86.1,288.0 C 99.6,288.0 99.6,245.3 113.1,245.3 C 126.6,245.3 126.6,288.0 140.1,288.0 C 153.7,288.0 153.7,253.9 167.2,253.9 C 180.7,253.9 180.7,279.5 194.2,279.5 C 207.7,279.5 207.7,211.2 221.2,211.2 C 234.8,211.2 234.8,199.8 248.3,199.8 C 261.8,199.8 261.8,270.9 275.3,270.9 C 288.8,270.9 288.8,216.9 302.3,216.9 C 315.9,216.9 315.9,288.0 329.4,288.0 C 342.9,288.0 342.9,282.3 356.4,282.3 C 369.9,282.3 369.9,191.3 383.4,191.3 C 397.0,191.3 397.0,160.0 410.5,160.0 C 424.0,160.0 424.0,256.7 437.5,256.7 C 451.0,256.7 451.0,285.2 464.6,285.2 C 478.1,285.2 478.1,279.5 491.6,279.5 C 505.1,279.5 505.1,276.6 518.6,276.6 C 532.1,276.6 532.1,245.3 545.7,245.3 C 559.2,245.3 559.2,288.0 572.7,288.0 C 586.2,288.0 586.2,288.0 599.7,288.0 C 613.2,288.0 613.2,265.2 626.8,265.2 C 640.3,265.2 640.3,262.4 653.8,262.4 C 667.3,262.4 667.3,285.2 680.8,285.2 C 694.3,285.2 694.3,162.8 707.9,162.8 C 721.4,162.8 721.4,285.2 734.9,285.2 C 748.4,285.2 748.4,208.4 761.9,208.4 C 775.4,208.4 775.4,205.5 789.0,205.5 C 802.5,205.5 802.5,288.0 816.0,288.0 L 816.0,288.0 L 32.0,288.0 Z" fill="url(#area-grad)"/>
-    <path d="M 32.0,197.0 C 45.5,197.0 45.5,256.7 59.0,256.7 C 72.6,256.7 72.6,288.0 86.1,288.0 C 99.6,288.0 99.6,245.3 113.1,245.3 C 126.6,245.3 126.6,288.0 140.1,288.0 C 153.7,288.0 153.7,253.9 167.2,253.9 C 180.7,253.9 180.7,279.5 194.2,279.5 C 207.7,279.5 207.7,211.2 221.2,211.2 C 234.8,211.2 234.8,199.8 248.3,199.8 C 261.8,199.8 261.8,270.9 275.3,270.9 C 288.8,270.9 288.8,216.9 302.3,216.9 C 315.9,216.9 315.9,288.0 329.4,288.0 C 342.9,288.0 342.9,282.3 356.4,282.3 C 369.9,282.3 369.9,191.3 383.4,191.3 C 397.0,191.3 397.0,160.0 410.5,160.0 C 424.0,160.0 424.0,256.7 437.5,256.7 C 451.0,256.7 451.0,285.2 464.6,285.2 C 478.1,285.2 478.1,279.5 491.6,279.5 C 505.1,279.5 505.1,276.6 518.6,276.6 C 532.1,276.6 532.1,245.3 545.7,245.3 C 559.2,245.3 559.2,288.0 572.7,288.0 C 586.2,288.0 586.2,288.0 599.7,288.0 C 613.2,288.0 613.2,265.2 626.8,265.2 C 640.3,265.2 640.3,262.4 653.8,262.4 C 667.3,262.4 667.3,285.2 680.8,285.2 C 694.3,285.2 694.3,162.8 707.9,162.8 C 721.4,162.8 721.4,285.2 734.9,285.2 C 748.4,285.2 748.4,208.4 761.9,208.4 C 775.4,208.4 775.4,205.5 789.0,205.5 C 802.5,205.5 802.5,288.0 816.0,288.0" pathLength="100" class="trace" fill="none" stroke="#F06435" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="410.5" cy="160.0" r="4.2" fill="#0F1115" stroke="#F06435" stroke-width="2.2"/>
-    <text x="410.5" y="148.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#F06435">PEAK 45</text>
+    <path d="M 32.0,256.7 C 45.5,256.7 45.5,288.0 59.0,288.0 C 72.6,288.0 72.6,245.3 86.1,245.3 C 99.6,245.3 99.6,288.0 113.1,288.0 C 126.6,288.0 126.6,253.9 140.1,253.9 C 153.7,253.9 153.7,279.5 167.2,279.5 C 180.7,279.5 180.7,211.2 194.2,211.2 C 207.7,211.2 207.7,199.8 221.2,199.8 C 234.8,199.8 234.8,270.9 248.3,270.9 C 261.8,270.9 261.8,216.9 275.3,216.9 C 288.8,216.9 288.8,288.0 302.3,288.0 C 315.9,288.0 315.9,282.3 329.4,282.3 C 342.9,282.3 342.9,191.3 356.4,191.3 C 369.9,191.3 369.9,160.0 383.4,160.0 C 397.0,160.0 397.0,256.7 410.5,256.7 C 424.0,256.7 424.0,285.2 437.5,285.2 C 451.0,285.2 451.0,279.5 464.6,279.5 C 478.1,279.5 478.1,276.6 491.6,276.6 C 505.1,276.6 505.1,245.3 518.6,245.3 C 532.1,245.3 532.1,288.0 545.7,288.0 C 559.2,288.0 559.2,288.0 572.7,288.0 C 586.2,288.0 586.2,265.2 599.7,265.2 C 613.2,265.2 613.2,262.4 626.8,262.4 C 640.3,262.4 640.3,285.2 653.8,285.2 C 667.3,285.2 667.3,162.8 680.8,162.8 C 694.3,162.8 694.3,285.2 707.9,285.2 C 721.4,285.2 721.4,208.4 734.9,208.4 C 748.4,208.4 748.4,205.5 761.9,205.5 C 775.4,205.5 775.4,288.0 789.0,288.0 C 802.5,288.0 802.5,282.3 816.0,282.3 L 816.0,288.0 L 32.0,288.0 Z" fill="url(#area-grad)"/>
+    <path d="M 32.0,256.7 C 45.5,256.7 45.5,288.0 59.0,288.0 C 72.6,288.0 72.6,245.3 86.1,245.3 C 99.6,245.3 99.6,288.0 113.1,288.0 C 126.6,288.0 126.6,253.9 140.1,253.9 C 153.7,253.9 153.7,279.5 167.2,279.5 C 180.7,279.5 180.7,211.2 194.2,211.2 C 207.7,211.2 207.7,199.8 221.2,199.8 C 234.8,199.8 234.8,270.9 248.3,270.9 C 261.8,270.9 261.8,216.9 275.3,216.9 C 288.8,216.9 288.8,288.0 302.3,288.0 C 315.9,288.0 315.9,282.3 329.4,282.3 C 342.9,282.3 342.9,191.3 356.4,191.3 C 369.9,191.3 369.9,160.0 383.4,160.0 C 397.0,160.0 397.0,256.7 410.5,256.7 C 424.0,256.7 424.0,285.2 437.5,285.2 C 451.0,285.2 451.0,279.5 464.6,279.5 C 478.1,279.5 478.1,276.6 491.6,276.6 C 505.1,276.6 505.1,245.3 518.6,245.3 C 532.1,245.3 532.1,288.0 545.7,288.0 C 559.2,288.0 559.2,288.0 572.7,288.0 C 586.2,288.0 586.2,265.2 599.7,265.2 C 613.2,265.2 613.2,262.4 626.8,262.4 C 640.3,262.4 640.3,285.2 653.8,285.2 C 667.3,285.2 667.3,162.8 680.8,162.8 C 694.3,162.8 694.3,285.2 707.9,285.2 C 721.4,285.2 721.4,208.4 734.9,208.4 C 748.4,208.4 748.4,205.5 761.9,205.5 C 775.4,205.5 775.4,288.0 789.0,288.0 C 802.5,288.0 802.5,282.3 816.0,282.3" pathLength="100" class="trace" fill="none" stroke="#F06435" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="383.4" cy="160.0" r="4.2" fill="#0F1115" stroke="#F06435" stroke-width="2.2"/>
+    <text x="383.4" y="148.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#F06435">PEAK 45</text>
     <line class="scan" x1="32" y1="140" x2="32" y2="288" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
   </g>
 
   <!-- Real 30-day date timeline -->
-  <text x="32.0" y="308" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 01</text>
-  <text x="221.2" y="308" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 08</text>
-  <text x="410.5" y="308" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 15</text>
-  <text x="599.7" y="308" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 22</text>
-  <text x="816.0" y="308" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 30</text>
+  <text x="32.0" y="308" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 02</text>
+  <text x="221.2" y="308" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 09</text>
+  <text x="410.5" y="308" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 16</text>
+  <text x="599.7" y="308" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">NOV 23</text>
+  <text x="816.0" y="308" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1" fill="#6E737D">DEC 01</text>
 
   <line x1="32" y1="324" x2="816" y2="324" stroke="#23262E" stroke-width="1"/>
 
   <!-- Bottom telemetry strip: 30D + Past Year + All Time + Recently Pushed/Active + Updated -->
   <text x="32" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#6E737D">30 DAYS</text>
-  <text x="32" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#F4F4F5">397</text>
+  <text x="32" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#F4F4F5">367</text>
 
   <text x="128" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#6E737D">PAST YEAR</text>
-  <text x="128" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#F4F4F5">876</text>
+  <text x="128" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#F4F4F5">878</text>
 
   <text x="236" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#6E737D">ALL TIME</text>
-  <text x="236" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#F4F4F5">878</text>
+  <text x="236" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#F4F4F5">880</text>
 
   <text x="348" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#6E737D">RECENTLY PUSHED REPOS</text>
   <text x="348" y="370" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#F4F4F5">WindowsTools · chorus · kasai-space</text>
   <text x="348" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#2DD4BF">ACTIVE: WindowsTools</text>
 
   <text x="816" y="347" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#6E737D">UPDATED</text>
-  <text x="816" y="370" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#A5AAB5">01:30 CST</text>
+  <text x="816" y="370" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#A5AAB5">15:58 CST</text>
 
   <!-- Minimal single-line personal footer: Games & TV -->
   <line x1="32" y1="406" x2="816" y2="406" stroke="#23262E" stroke-width="1" stroke-dasharray="2 4"/>
