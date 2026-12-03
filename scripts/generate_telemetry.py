@@ -230,7 +230,7 @@ def render_svg(
 
     active_repo = html.escape(recent_repos[0])
     repos_str = html.escape(" · ".join(recent_repos))
-    updated_str = cst_now.strftime("%H:%M CST")
+    updated_str = cst_now.strftime("%m-%d %H:%M CST")
     probe_dot = "#22C55E" if site_ok else "#EF4444"
 
     axis_lines = []
